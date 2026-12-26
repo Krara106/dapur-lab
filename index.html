@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
+<meta name="description" content="موقع تجريبي بملف واحد — دليل أرقام وأسماء وبيانات وهمية 100% للتدريب فقط.">
+<title>Dapur Lab — الدليل التجريبي (بيانات وهمية 100%)</title>
+<style>
+:root{
+  --bg:#070d18;--panel:#101b2f;--panel2:#15233c;--line:#233552;
+  --txt:#e9f0fb;--mut:#8ea3c2;--gold:#f6c453;--blue:#4f93ff;--green:#3ddc97;--red:#ff8686;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 480px at 88% -8%, rgba(79,147,255,.20) 0%, transparent 60%),
+    radial-gradient(800px 500px at 0% 10%, rgba(246,196,83,.10) 0%, transparent 55%),
+    linear-gradient(180deg,#0a1322 0%,var(--bg) 45%);
+  color:var(--txt);min-height:100vh;line-height:1.65;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 50px}
+
+/* ---------- Hero ---------- */
+.hero{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex:0 0 auto;
+  background:linear-gradient(150deg,#23385e,#15233c);border:1px solid #33507f;
+  box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800;direction:ltr;text-align:right}
+h1{font-size:clamp(20px,4.4vw,27px);margin:0;line-height:1.35}
+.badge{
+  background:rgba(246,196,83,.12);border:1px solid rgba(246,196,83,.4);color:#ffe2a1;
+  border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;
+}
+.sub{color:var(--mut);font-size:13.5px;margin:8px 0 0;max-width:720px}
+
+/* ---------- Share tip ---------- */
+.tip{
+  display:flex;gap:10px;align-items:flex-start;background:rgba(61,220,151,.07);
+  border:1px dashed rgba(61,220,151,.35);border-radius:14px;padding:10px 13px;
+  font-size:12.5px;color:#bfe9d6;margin:14px 0 16px;
+}
+.tip b{color:#e9fff6}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:14px;background:#0c1628;border:1px solid var(--line);padding:5px;border-radius:16px}
+.tab{
+  flex:1;padding:11px 8px;border-radius:12px;border:1px solid transparent;background:transparent;
+  color:var(--mut);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.15s;min-height:44px;
+}
+.tab:hover{color:#dbe8ff}
+.tab.active{
+  background:linear-gradient(180deg,#24395e,#182a48);color:#fff;border-color:#3b5b8e;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+
+/* ---------- Cards & controls ---------- */
+.card{
+  background:linear-gradient(180deg,rgba(21,35,60,.92),rgba(16,27,47,.92));
+  border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;
+  box-shadow:0 14px 34px rgba(0,0,0,.22);
+}
+.sectionTitle{font-size:14px;color:#d6e4ff;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.sectionTitle .count{color:var(--mut);font-weight:600;font-size:12.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+input,textarea{
+  background:#0b1526;border:1px solid var(--line);color:var(--txt);border-radius:11px;
+  padding:11px 12px;font:inherit;font-size:14px;outline:none;flex:1;min-width:150px;width:100%;
+  transition:border-color .15s, box-shadow .15s;
+}
+input::placeholder{color:#5f7698}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,147,255,.15)}
+button{font:inherit;cursor:pointer;min-height:42px;transition:transform .06s, filter .15s, border-color .15s}
+button:active{transform:scale(.98)}
+button.primary{
+  background:linear-gradient(180deg,#4f93ff,#2f6fe0);border:0;color:#fff;font-weight:800;
+  border-radius:11px;padding:10px 22px;font-size:14px;
+  box-shadow:0 8px 18px rgba(47,111,224,.3);
+}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{
+  background:#162540;border:1px solid var(--line);color:#cfe0ff;border-radius:11px;
+  padding:9px 14px;font-size:13px;font-weight:600;
+}
+button.ghost:hover{border-color:#3b5b8e}
+button.tiny{
+  background:transparent;border:1px solid rgba(255,134,134,.32);color:#ffb1b1;border-radius:9px;
+  padding:5px 11px;font-size:12px;min-height:32px;
+}
+button.tiny:hover{background:rgba(255,134,134,.08)}
+.hint{color:var(--mut);font-size:12.5px;margin-top:9px;line-height:2}
+.ex{
+  color:#9fd0ff;font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:embed;
+  background:#0d1a2f;border:1px solid #23395c;border-radius:7px;padding:1px 7px;cursor:pointer;display:inline-block;
+}
+.ex:hover{border-color:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.chip{
+  background:#13233d;border:1px solid var(--line);color:#b9cdf0;border-radius:999px;
+  padding:4px 11px;font-size:12px;
+}
+.chip b{color:#fff}
+.chip.gold{background:rgba(246,196,83,.1);border-color:rgba(246,196,83,.35);color:#ffe2a1}
+
+/* ---------- Add form ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.msg.ok{color:#8fe9bd}
+.msg.err{color:#ff9e9e}
+
+/* ---------- Contact cards ---------- */
+.results{display:grid;gap:10px;margin-top:12px}
+.contact{
+  background:linear-gradient(180deg,#16253f,#111e34);border:1px solid var(--line);
+  border-radius:15px;padding:13px 14px;transition:border-color .15s, transform .15s;
+}
+.contact:hover{border-color:#35527f}
+.contact.exact{border-color:#c69a3a;box-shadow:0 0 0 1px rgba(198,154,58,.6) inset, 0 8px 22px rgba(0,0,0,.25)}
+.contact .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.contact .name{font-weight:800;font-size:16.5px;color:#fff}
+.contact .phone{
+  direction:ltr;unicode-bidi:embed;color:#7fd6ff;font-family:Consolas,"Courier New",monospace;
+  font-size:13.5px;background:#0b1729;border:1px solid #1e3455;border-radius:8px;padding:2px 9px;white-space:nowrap;
+}
+.contact .phone small{color:#7890b3}
+.contact .meta{color:#c3d3ec;font-size:13.5px;margin-top:7px}
+.contact .notes{color:var(--mut);font-size:12px;margin-top:4px}
+.contact .actions{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.tag{
+  display:inline-block;background:rgba(61,220,151,.12);color:#9be7bd;border:1px solid rgba(61,220,151,.28);
+  border-radius:6px;padding:1px 8px;font-size:11.5px;margin-inline-start:6px;vertical-align:middle;
+}
+.tag.warn{background:rgba(246,196,83,.1);color:#ffd88a;border-color:rgba(246,196,83,.3)}
+.tag.blue{background:rgba(79,147,255,.12);color:#a9c9ff;border-color:rgba(79,147,255,.3)}
+.empty{color:var(--mut);text-align:center;padding:22px 8px;font-size:14px}
+.email{direction:ltr;unicode-bidi:embed;color:#ffd88a;font-family:Consolas,"Courier New",monospace;font-size:13.5px}
+a.mail{color:#ffd88a;text-decoration:none;border-bottom:1px dotted rgba(255,216,138,.5)}
+
+/* ---------- Footer ---------- */
+footer{color:#6c81a2;font-size:12px;text-align:center;margin-top:22px;line-height:2}
+.hidden{display:none!important}
+
+/* ---------- Toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#1c3054;border:1px solid #3b5b8e;color:#fff;border-radius:12px;padding:10px 18px;
+  font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.22s;z-index:50;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:#3a1b22;border-color:#7a3340}
+@media(max-width:480px){
+  .wrap{padding:14px 11px 40px}
+  .logo{width:48px;height:48px;font-size:25px;border-radius:15px}
+  .tab{font-size:12.5px;padding:10px 4px}
+  .card{padding:13px;border-radius:16px}
+  button.primary{padding:10px 16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="logo">🧪</div>
+      <div>
+        <div class="kicker">DAPUR LAB</div>
+        <h1>الدليل التجريبي — مختبر التعلّم</h1>
+      </div>
+    </div>
+    <span class="badge">بيانات وهمية 100%</span>
+  </header>
+  <p class="sub">
+    موقع بملف واحد يشتغل بدون إنترنت: بحث برقم أو اسم أو محافظة، إضافة وحذف سجلات،
+    وتبويب ثاني يربط «يوزر تجريبي» بإيميل/رقم وهمي — كل السجلات مولّدة للتدريب فقط.
+  </p>
+
+  <div class="tip">
+    <span>📤</span>
+    <div><b>للإرسال لصاحبك:</b> أرسل ملف <span class="ex">DapurLab.html</span> كـ«مستند» على واتساب/تلغرام، أو أرسل ملف <span class="ex">DapurLab-Website.zip</span> وفكّه. صاحبك يفتح الملف بأي متصفح ويشتغل مباشرة — أي سجل يضيفه ينحفظ عنده على جهازه فقط.</div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabContacts" role="tab" aria-selected="true" onclick="window.__showTab('contacts')">📞 دليل الاتصال (وهمي)</button>
+    <button class="tab" id="tabSocial" role="tab" aria-selected="false" onclick="window.__showTab('social')">🎵 يوزر تيك توك (وهمي)</button>
+  </div>
+
+  <!-- ================= CONTACTS ================= -->
+  <section id="panelContacts">
+    <div class="card">
+      <div class="row">
+        <input id="q" placeholder="اكتب رقم أو اسم أو محافظة… مثال: 07700001001" autocomplete="off" inputmode="search" onkeydown="if(event.key==='Enter'){event.preventDefault();window.__doSearch();}">
+        <button class="primary" onclick="window.__doSearch()">🔍 بحث</button>
+        <button class="ghost" onclick="window.__clearSearch()">عرض الكل</button>
+      </div>
+      <div class="hint">
+        جرّب: <span class="ex" onclick="window.__quick('07700001001')">07700001001</span>
+        <span class="ex" onclick="window.__quick('0770')">0770</span>
+        <span class="ex" onclick="window.__quick('علي')">علي</span>
+        <span class="ex" onclick="window.__quick('البصرة')">البصرة</span>
+        <span class="ex" onclick="window.__quick('التجريبي')">التجريبي</span>
+      </div>
+      <div class="chips" id="statsChips"></div>
+    </div>
+
+    <div class="card">
+      <p class="sectionTitle">➕ إضافة / تحديث سجل تدريبي</p>
+      <div class="grid2">
+        <input id="addPhone" placeholder="الرقم (مثال: 07700009999)" inputmode="tel" autocomplete="off">
+        <input id="addName" placeholder="الاسم (مثال: سجل تجريبي جديد)" autocomplete="off">
+        <input id="addGov" placeholder="المحافظة" autocomplete="off">
+        <input id="addAddr" placeholder="العنوان (اكتب: عنوان وهمي)" autocomplete="off">
+      </div>
+      <div class="row">
+        <input id="addNotes" placeholder="ملاحظات (اختياري)" autocomplete="off">
+        <button class="primary" onclick="window.__addContact()">💾 حفظ</button>
+      </div>
+      <div class="msg" id="addMsg"></div>
+    </div>
+
+    <div class="card">
+      <p class="sectionTitle" id="resultsTitle">السجلات</p>
+      <div class="results" id="results"></div>
+    </div>
+  </section>
+
+  <!-- ================= SOCIAL ================= -->
+  <section id="panelSocial" class="hidden">
+    <div class="card">
+      <div class="row">
+        <input id="u" placeholder="اكتب يوزر… مثال: ali_demo" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();window.__doSocial();}">
+        <button class="primary" onclick="window.__doSocial()">🔍 بحث</button>
+        <button class="ghost" onclick="window.__allSocial()">كل الحسابات الوهمية</button>
+      </div>
+      <div class="hint">
+        جرّب: <span class="ex" onclick="window.__quickSocial('ali_demo')">ali_demo</span>
+        <span class="ex" onclick="window.__quickSocial('fatima_demo')">fatima_demo</span>
+        <span class="ex" onclick="window.__quickSocial('mustafa_demo')">mustafa_demo</span>
+        <span class="ex" onclick="window.__quickSocial('zainab_demo')">zainab_demo</span>
+      </div>
+    </div>
+    <div class="card">
+      <p class="sectionTitle" id="socialTitle">الحسابات الوهمية</p>
+      <div class="results" id="socialResult"></div>
+    </div>
+  </section>
+
+  <footer>
+    ⚠️ كل البيانات هنا وهمية 100% (أسماء مثل «علي التجريبي»، أرقام من نطاق 0770 000 xxxx، عناوين «وهمي»، إيميلات @example.com).<br>
+    لا تُدخل أرقام أو بيانات أشخاص حقيقيين. الموقع لا يتصل بأي إنترنت — ملف واحد يعمل على جهازك فقط.
+  </footer>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ====================== SYNTHETIC DEMO DATA ======================
+     100% FAKE — do not add real people's data.
+     Numbers are in the 0770 000 xxxx / 0771 000 xxxx demo ranges,
+     addresses say "(عنوان وهمي)", emails are @example.com.        */
+
+  var DEMO_NOTE = 'سجل تدريبي وهمي — للتدريب فقط';
+
+  var DEFAULT_CONTACTS = [
+    { phone: '07700001001', name: 'علي التجريبي',       gov: 'بغداد',      addr: 'حي الجامعة — شارع 12 — دار 34 (عنوان وهمي)' },
+    { phone: '07700001002', name: 'فاطمة التجريبية',    gov: 'بغداد',      addr: 'الكرادة — محلة 905 — زقاق 7 (عنوان وهمي)' },
+    { phone: '07710002001', name: 'حسن النموذجي',       gov: 'البصرة',     addr: 'العشار — شارع الكورنيش — عمارة 5 (عنوان وهمي)' },
+    { phone: '07710002002', name: 'زينب النموذجية',     gov: 'البصرة',     addr: 'أبو الخصيب — حي النخيل (عنوان وهمي)' },
+    { phone: '07700003001', name: 'مصطفى التجريبي',     gov: 'نينوى',      addr: 'الموصل — حي الزهراء — شارع 3 (عنوان وهمي)' },
+    { phone: '07700003002', name: 'نور التجريبية',      gov: 'نينوى',      addr: 'تلعفر — حي المعلمين (عنوان وهمي)' },
+    { phone: '07700004001', name: 'كرار الوهمي',        gov: 'النجف',      addr: 'حي الأمير — شارع 9 (عنوان وهمي)' },
+    { phone: '07700004002', name: 'رُسل الوهمية',       gov: 'النجف',      addr: 'الكوفة — حي المتنبي (عنوان وهمي)' },
+    { phone: '07700005001', name: 'سجاد التجريبي',      gov: 'كربلاء',     addr: 'حي الحسين — شارع 4 (عنوان وهمي)' },
+    { phone: '07700006001', name: 'حيدر النموذجي',      gov: 'أربيل',      addr: 'عنكاوا — شارع 120 (عنوان وهمي)' },
+    { phone: '07700007001', name: 'مريم التجريبية',     gov: 'ذي قار',     addr: 'الناصرية — حي الشموخ (عنوان وهمي)' },
+    { phone: '07700008001', name: 'عباس الوهمي',        gov: 'الأنبار',    addr: 'الرمادي — حي الضباط (عنوان وهمي)' },
+    { phone: '07700009001', name: 'هدى النموذجية',      gov: 'السليمانية', addr: 'بخديدا — شارع 20 (عنوان وهمي)' },
+    { phone: '07700010001', name: 'باقر التجريبي',      gov: 'صلاح الدين', addr: 'تكريت — حي القادسية (عنوان وهمي)' },
+    { phone: '07700011001', name: 'آية الوهمية',        gov: 'بابل',       addr: 'الحلة — حي الأكرمين (عنوان وهمي)' },
+    { phone: '07700012001', name: 'يوسف النموذجي',      gov: 'ديالى',      addr: 'بعقوبة — حي المفرق (عنوان وهمي)' },
+    { phone: '07700013001', name: 'عبدالله التجريبي',   gov: 'كركوك',      addr: 'حي واسطي — شارع 8 (عنوان وهمي)' },
+    { phone: '07700014001', name: 'رقية التجريبية',     gov: 'ميسان',      addr: 'العمارة — حي الحسين (عنوان وهمي)' }
+  ];
+
+  var DEMO_SOCIAL = [
+    { username: 'ali_demo',     display_name: 'علي التجريبي',    email: 'ali.demo@example.com',     phone: '07700001001' },
+    { username: 'fatima_demo',  display_name: 'فاطمة التجريبية', email: 'fatima.demo@example.com',  phone: '07700001002' },
+    { username: 'hassan_demo',  display_name: 'حسن النموذجي',    email: '',                         phone: '07710002001' },
+    { username: 'zainab_demo',  display_name: 'زينب النموذجية',  email: 'zainab.demo@example.com',  phone: '' },
+    { username: 'mustafa_demo', display_name: 'مصطفى التجريبي',  email: '',                         phone: '' },
+    { username: 'noor_demo',    display_name: 'نور التجريبية',   email: 'noor.demo@example.com',    phone: '07700003002' },
+    { username: 'karrar_demo',  display_name: 'كرار الوهمي',     email: 'karrar.demo@example.com',  phone: '07700004001' },
+    { username: 'rusal_demo',   display_name: 'رُسل الوهمية',    email: '',                         phone: '07700004002' }
+  ];
+
+  var STORE_KEY = 'dapur_lab_contacts_v1';
+  var contacts = [];
+  var toastTimer = null;
+
+  /* ====================== HELPERS ====================== */
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function normalizePhone(phone) {
+    var digits = String(phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.indexOf('00') === 0) digits = digits.slice(2);
+    if (digits.indexOf('07') === 0 && digits.length === 11) {
+      digits = '964' + digits.slice(1);
+    } else if (digits.length === 10 && digits.charAt(0) === '7') {
+      digits = '964' + digits;
+    }
+    return digits;
+  }
+
+  function phoneVariants(q) {
+    var digits = String(q || '').replace(/\D/g, '');
+    var out = [];
+    function add(v) { if (v && out.indexOf(v) === -1) out.push(v); }
+    if (!digits) return out;
+    add(digits);
+    if (digits.indexOf('00') === 0) add(digits.slice(2));
+    if (digits.charAt(0) === '0') add('964' + digits.slice(1));
+    if (digits.length === 10 && digits.charAt(0) === '7') add('964' + digits);
+    if (digits.indexOf('964') === 0) {
+      add('0' + digits.slice(3));
+      add(digits.slice(3));
+    }
+    return out;
+  }
+
+  function stamp() {
+    var d = new Date();
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function toast(text, isErr) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = text;
+    t.className = 'show' + (isErr ? ' err' : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 2600);
+  }
+
+  /* ====================== STORAGE ====================== */
+
+  function defaults() {
+    return DEFAULT_CONTACTS.map(function (c, i) {
+      return {
+        id: i + 1,
+        phone_norm: normalizePhone(c.phone),
+        phone_raw: c.phone,
+        name: c.name,
+        governorate: c.gov,
+        address: c.addr,
+        notes: DEMO_NOTE,
+        updated_at: ''
+      };
+    });
+  }
+
+  function sanitizeStore(arr) {
+    if (!Array.isArray(arr)) return null;
+    var out = [];
+    var maxId = 0;
+    arr.forEach(function (raw) {
+      if (!raw || typeof raw !== 'object') return;
+      var phone = String(raw.phone_norm || raw.phone_raw || raw.phone || '');
+      var norm = normalizePhone(phone);
+      if (!norm) return;
+      var id = Number(raw.id) || 0;
+      if (id > maxId) maxId = id;
+      out.push({
+        id: id,
+        phone_norm: norm,
+        phone_raw: String(raw.phone_raw || raw.phone || phone).trim(),
+        name: String(raw.name || 'بدون اسم').trim(),
+        governorate: String(raw.governorate || raw.gov || '').trim(),
+        address: String(raw.address || raw.addr || '').trim(),
+        notes: String(raw.notes || '').trim(),
+        updated_at: String(raw.updated_at || '').trim()
+      });
+    });
+    var next = maxId;
+    out.forEach(function (c) { if (!c.id) c.id = ++next; });
+    return out;
+  }
+
+  function loadContacts() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw != null) {
+        var parsed = sanitizeStore(JSON.parse(raw));
+        if (parsed) return parsed;
+      }
+    } catch (e) { /* file:// in some browsers may block storage — fall back to defaults */ }
+    return defaults();
+  }
+
+  function saveContacts() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(contacts));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function nextId() {
+    var m = 0;
+    contacts.forEach(function (c) { if (c.id > m) m = c.id; });
+    return m + 1;
+  }
+
+  /* ====================== CONTACT UI ====================== */
+
+  function contactCard(c, exact) {
+    var tags = '';
+    if (c.governorate) tags += '<span class="tag blue">' + esc(c.governorate) + '</span>';
+    if (String(c.notes).indexOf('وهمي') !== -1) tags += '<span class="tag warn">وهمي</span>';
+    if (exact) tags += '<span class="tag">مطابقة تامة</span>';
+    var raw = c.phone_raw && c.phone_raw !== c.phone_norm ? ' <small>(' + esc(c.phone_raw) + ')</small>' : '';
+    var updated = c.updated_at ? ' • آخر تحديث: ' + esc(c.updated_at) : '';
+    return '<div class="contact' + (exact ? ' exact' : '') + '">' +
+      '<div class="top">' +
+        '<div><span class="name">' + esc(c.name) + '</span>' + tags + '</div>' +
+        '<div class="phone">' + esc(c.phone_norm) + raw + '</div>' +
+      '</div>' +
+      '<div class="meta">📍 ' + esc(c.address || '—') + '</div>' +
+      '<div class="notes">' + esc(c.notes || '') + updated + '</div>' +
+      '<div class="actions"><button class="tiny" onclick="window.__delContact(' + Number(c.id) + ')">🗑️ حذف</button></div>' +
+    '</div>';
+  }
+
+  function renderStats() {
+    var total = contacts.length;
+    var byGov = {};
+    contacts.forEach(function (c) {
+      var g = c.governorate || 'غير محدد';
+      byGov[g] = (byGov[g] || 0) + 1;
+    });
+    var html = '<span class="chip gold">المجموع: <b>' + total + '</b></span>';
+    Object.keys(byGov).sort(function (a, b) { return byGov[b] - byGov[a]; }).forEach(function (g) {
+      html += '<span class="chip">' + esc(g) + ': <b>' + byGov[g] + '</b></span>';
+    });
+    $('statsChips').innerHTML = html;
+  }
+
+  function searchContacts(q) {
+    q = String(q || '').trim();
+    if (!q) {
+      return { query: '', exact: null, results: contacts.slice() };
+    }
+    var phoneLike = /^[\d\s+\-()]+$/.test(q) && /\d/.test(q);
+    var results = [];
+    var seen = {};
+    var exact = null;
+
+    if (phoneLike) {
+      var norm = normalizePhone(q);
+      for (var i = 0; i < contacts.length; i++) {
+        if (contacts[i].phone_norm === norm) { exact = contacts[i]; break; }
+      }
+      if (exact) { results.push(exact); seen[exact.id] = true; }
+      var variants = phoneVariants(q).filter(function (v) { return v.length >= 2; });
+      contacts.forEach(function (c) {
+        if (seen[c.id]) return;
+        for (var k = 0; k < variants.length; k++) {
+          if (c.phone_norm.indexOf(variants[k]) !== -1) {
+            results.push(c);
+            seen[c.id] = true;
+            break;
+          }
+        }
+      });
+    } else {
+      var lq = q.toLowerCase();
+      contacts.forEach(function (c) {
+        var hay = [c.name, c.governorate, c.address, c.notes, c.phone_norm, c.phone_raw].join(' ').toLowerCase();
+        if (hay.indexOf(lq) !== -1) results.push(c);
+      });
+    }
+    return { query: q, exact: exact, results: results };
+  }
+
+  function renderContacts(res) {
+    var title = $('resultsTitle');
+    var box = $('results');
+    if (!res || !res.query) {
+      title.innerHTML = 'كل السجلات <span class="count">(' + contacts.length + ')</span>';
+      box.innerHTML = contacts.length
+        ? contacts.map(function (c) { return contactCard(c, false); }).join('')
+        : '<div class="empty">لا توجد سجلات — أضف سجلاً تجريبياً من النموذج فوق.</div>';
+      return;
+    }
+    title.innerHTML = 'نتائج البحث عن "' + esc(res.query) + '" <span class="count">(' + res.results.length + ')</span>';
+    if (!res.results.length) {
+      box.innerHTML = '<div class="empty">لا نتائج — جرّب رقماً وهمياً مثل <span class="ex">07700001001</span> أو اسماً مثل «التجريبي» أو محافظة مثل «البصرة».</div>';
+      return;
+    }
+    box.innerHTML = res.results.map(function (c) {
+      return contactCard(c, res.exact && c.id === res.exact.id);
+    }).join('');
+  }
+
+  function refreshList() {
+    renderStats();
+    var q = $('q').value.trim();
+    renderContacts(searchContacts(q));
+  }
+
+  function doSearch() {
+    refreshList();
+  }
+
+  function clearSearch() {
+    $('q').value = '';
+    refreshList();
+  }
+
+  function quick(val) {
+    $('q').value = val;
+    refreshList();
+    $('resultsTitle').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function addContact() {
+    var phone = $('addPhone').value.trim();
+    var name = $('addName').value.trim();
+    var gov = $('addGov').value.trim();
+    var addr = $('addAddr').value.trim();
+    var notes = $('addNotes').value.trim();
+    var msg = $('addMsg');
+    var digits = phone.replace(/\D/g, '');
+
+    if (!phone || digits.length < 5) {
+      msg.className = 'msg err';
+      msg.textContent = '⚠️ اكتب رقماً تجريبياً صالحاً (5 أرقام على الأقل) — مثال: 07700009999';
+      return;
+    }
+    if (!name) {
+      msg.className = 'msg err';
+      msg.textContent = '⚠️ الاسم مطلوب.';
+      return;
+    }
+    var norm = normalizePhone(phone);
+    if (!norm) {
+      msg.className = 'msg err';
+      msg.textContent = '⚠️ رقم غير صالح.';
+      return;
+    }
+    var existing = null;
+    for (var i = 0; i < contacts.length; i++) {
+      if (contacts[i].phone_norm === norm) { existing = contacts[i]; break; }
+    }
+    var saved;
+    if (existing) {
+      existing.phone_raw = phone;
+      if (name) existing.name = name;
+      if (gov) existing.governorate = gov;
+      if (addr) existing.address = addr;
+      if (notes) existing.notes = notes;
+      existing.updated_at = stamp();
+      saved = 'تم تحديث السجل: ' + norm + ' — ' + existing.name;
+    } else {
+      var rec = {
+        id: nextId(),
+        phone_norm: norm,
+        phone_raw: phone,
+        name: name,
+        governorate: gov,
+        address: addr,
+        notes: notes || 'سجل تجريبي مضاف محلياً — للتدريب فقط',
+        updated_at: stamp()
+      };
+      contacts.unshift(rec);
+      saved = 'تم الحفظ: ' + norm + ' — ' + rec.name;
+    }
+    var persisted = saveContacts();
+    msg.className = 'msg ok';
+    msg.textContent = '✅ ' + saved + (persisted ? '' : ' (تنبيه: المتصفح منع الحفظ الدائم — السجل موجود لهذه الجلسة فقط)');
+    ['addPhone', 'addName', 'addGov', 'addAddr', 'addNotes'].forEach(function (id) { $(id).value = ''; });
+    $('q').value = '';
+    refreshList();
+    toast(existing ? 'تم تحديث السجل ✅' : 'تم حفظ السجل ✅');
+  }
+
+  function delContact(id) {
+    var idx = -1;
+    for (var i = 0; i < contacts.length; i++) {
+      if (contacts[i].id === Number(id)) { idx = i; break; }
+    }
+    if (idx === -1) return;
+    var c = contacts[idx];
+    if (!window.confirm('حذف السجل «' + c.name + '» (' + c.phone_norm + ')؟')) return;
+    contacts.splice(idx, 1);
+    saveContacts();
+    refreshList();
+    toast('تم الحذف 🗑️');
+  }
+
+  function resetDemo() {
+    if (!window.confirm('إرجاع كل السجلات إلى البيانات الوهمية الأصلية؟ أي سجلات أضفتها محلياً ستُحذف.')) return;
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    contacts = defaults();
+    $('q').value = '';
+    $('addMsg').textContent = '';
+    refreshList();
+    toast('تمت إعادة البيانات الوهمية الأصلية 🔄');
+  }
+
+  /* ====================== SOCIAL UI ====================== */
+
+  function socialCard(a, exact) {
+    var emailHtml = a.email
+      ? '<div class="meta">📧 <span class="email">' + esc(a.email) + '</span></div>'
+      : '<div class="meta">📧 غير مربوط بإيميل <span style="color:#6c81a2">(وهمي)</span></div>';
+    var phoneNorm = a.phone ? normalizePhone(a.phone) : '';
+    var phoneHtml = phoneNorm
+      ? '<div class="meta">📱 <span class="email">' + esc(phoneNorm) + '</span> <span style="color:#6c81a2;font-size:12px">(' + esc(a.phone) + ')</span></div>'
+      : '<div class="meta">📱 غير مربوط برقم <span style="color:#6c81a2">(وهمي)</span></div>';
+    return '<div class="contact' + (exact ? ' exact' : '') + '">' +
+      '<div class="top">' +
+        '<div><span class="name">@' + esc(a.username) + '</span>' +
+          '<span class="tag blue">' + esc(a.display_name) + '</span>' +
+          '<span class="tag warn">وهمي</span>' +
+          (exact ? '<span class="tag">نتيجة مطابقة</span>' : '') +
+        '</div>' +
+      '</div>' +
+      emailHtml + phoneHtml +
+      '<div class="notes">' + esc(DEMO_NOTE) + '</div>' +
+    '</div>';
+  }
+
+  function renderSocial(q) {
+    q = String(q || '').trim().replace(/^@+/, '').toLowerCase();
+    var box = $('socialResult');
+    var title = $('socialTitle');
+    if (!q) {
+      title.innerHTML = 'كل الحسابات الوهمية <span class="count">(' + DEMO_SOCIAL.length + ')</span>';
+      box.innerHTML = DEMO_SOCIAL.map(function (a) { return socialCard(a, false); }).join('');
+      return;
+    }
+    var matches = DEMO_SOCIAL.filter(function (a) {
+      return a.username.toLowerCase().indexOf(q) !== -1 ||
+             a.display_name.toLowerCase().indexOf(q) !== -1;
+    });
+    var exact = DEMO_SOCIAL.filter(function (a) { return a.username.toLowerCase() === q; })[0] || null;
+    title.innerHTML = 'نتائج البحث عن "@' + esc(q) + '" <span class="count">(' + matches.length + ')</span>';
+    if (!matches.length) {
+      box.innerHTML = '<div class="empty">ما موجود يوزر وهمي بهذا الاسم — جرّب <span class="ex" onclick="window.__quickSocial(\'ali_demo\')">ali_demo</span> أو <span class="ex" onclick="window.__quickSocial(\'hassan_demo\')">hassan_demo</span>.</div>';
+      return;
+    }
+    box.innerHTML = matches.map(function (a) {
+      return socialCard(a, exact && a.username === exact.username);
+    }).join('');
+  }
+
+  function doSocial() {
+    renderSocial($('u').value);
+  }
+
+  function allSocial() {
+    $('u').value = '';
+    renderSocial('');
+  }
+
+  function quickSocial(val) {
+    $('u').value = val;
+    renderSocial(val);
+  }
+
+  /* ====================== TABS ====================== */
+
+  function showTab(tab) {
+    var isContacts = tab === 'contacts';
+    $('panelContacts').classList.toggle('hidden', !isContacts);
+    $('panelSocial').classList.toggle('hidden', isContacts);
+    $('tabContacts').classList.toggle('active', isContacts);
+    $('tabSocial').classList.toggle('active', !isContacts);
+    $('tabContacts').setAttribute('aria-selected', String(isContacts));
+    $('tabSocial').setAttribute('aria-selected', String(!isContacts));
+  }
+
+  /* ====================== INIT ====================== */
+
+  function init() {
+    contacts = loadContacts();
+    refreshList();
+    renderSocial('');
+    // add a subtle reset button next to the list title (built in JS to keep HTML lean)
+    var title = $('resultsTitle');
+    if (title && title.parentNode) {
+      var btn = document.createElement('button');
+      btn.className = 'ghost';
+      btn.style.cssText = 'margin-inline-start:auto;font-size:12px;padding:6px 11px;min-height:34px';
+      btn.textContent = '🔄 إرجاع البيانات الأصلية';
+      btn.onclick = resetDemo;
+      title.parentNode.insertBefore(btn, title.nextSibling);
+    }
+  }
+
+  /* expose handlers used by inline onclick */
+  window.__showTab = showTab;
+  window.__doSearch = doSearch;
+  window.__clearSearch = clearSearch;
+  window.__quick = quick;
+  window.__addContact = addContact;
+  window.__delContact = delContact;
+  window.__resetDemo = resetDemo;
+  window.__doSocial = doSocial;
+  window.__allSocial = allSocial;
+  window.__quickSocial = quickSocial;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
